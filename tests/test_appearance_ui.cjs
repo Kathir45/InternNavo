@@ -1,0 +1,11 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const src=fs.readFileSync(require('node:path').join(__dirname,'../public/app.js'),'utf8');
+const html=fs.readFileSync(require('node:path').join(__dirname,'../public/index.html'),'utf8');
+assert.match(html,/<html[^>]*data-theme="dark"/);assert.match(html,/id="theme-toggle"/);assert.match(html,/aria-controls="nav"/);
+const attrs={},icon={},label={},handlers={};const toggle={setAttribute:(k,v)=>attrs[k]=v,querySelector:s=>s==='.theme-icon'?icon:label,addEventListener:(k,f)=>handlers[k]=f};
+const doc={addEventListener(){},querySelector:s=>s==='#theme-toggle'?toggle:null};const stored={};
+const sandbox={location:{pathname:'/',search:''},URLSearchParams,document:doc,localStorage:{getItem:k=>stored[k],setItem:(k,v)=>stored[k]=v},console};
+vm.createContext(sandbox);vm.runInContext(src.replace(/\(async\(\)=>\{try\{const \[c,m\].*?\}\)\(\);/s,''),sandbox);
+doc.documentElement={dataset:{}};vm.runInContext('initAppearance()',sandbox);assert.equal(doc.documentElement.dataset.theme,'dark');assert.equal(attrs['aria-pressed'],'false');handlers.click();assert.equal(doc.documentElement.dataset.theme,'light');assert.equal(stored['internforu-theme'],'light');assert.equal(attrs['aria-label'],'Switch to dark mode');assert.equal(vm.runInContext('getTheme()',sandbox),'light');handlers.click();assert.equal(doc.documentElement.dataset.theme,'dark');
+vm.runInContext("config=normalizeConfig({programs:[{id:'web',title:'Web Development',skills:['HTML'],tasks:['Task'],description:'Example',tag:'Development'}],fee:0});user=null",sandbox);assert.match(vm.runInContext('home()',sandbox),/class="btn primary-cta" href="\/internships"/);
+console.log('Default dark theme, persisted toggle, accessible controls and homepage internship CTA passed');

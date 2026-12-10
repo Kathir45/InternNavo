@@ -1,0 +1,13 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync(require('node:path').join(__dirname,'../public/app.js'),'utf8').replace(/\(async\(\)=>\{try\{const \[c,m\].*?\}\)\(\);/s,'');
+let payload={}; const sandbox={location:{pathname:'/admin',search:''},URLSearchParams,document:{addEventListener(){}},fetch:async()=>({ok:true,json:async()=>payload}),console};vm.createContext(sandbox);vm.runInContext(source,sandbox);
+(async()=>{
+ vm.runInContext(`user={role:'student',name:'Sample <Student>',email:'student@example.test'};config=normalizeConfig({programs:[{id:'web',title:'Web Development',tasks:['Build project'],skills:[]}],fee:100,paymentTest:true})`,sandbox);
+ const form=vm.runInContext('certificatePayment({id:5,eligible:true,paid:false,fee:100,paymentIssues:[]})',sandbox);assert.match(form,/https:\/\/forms.gle\/K12Wf3hYTzntfNvYA/);assert.match(form,/target="_blank"/);assert.match(form,/Enrollment|enrollment/);assert.doesNotMatch(form,/type="file"|YouPI|data-op="payment"/);
+ assert.equal(vm.runInContext('certificatePayment({id:5,eligible:false,paid:false,fee:100})',sandbox),'');assert.equal(vm.runInContext('certificatePayment({id:5,eligible:true,paid:true,fee:100})',sandbox),'');assert.match(vm.runInContext('certificatePayment({id:5,eligible:true,paid:false})',sandbox),/forms\.gle/);assert.doesNotMatch(form,/₹|certificate fee/i);
+ assert.equal(vm.runInContext('manualPayment({id:5,eligible:false,paid:false,fee:100})',sandbox),'');assert.match(vm.runInContext('manualPayment({id:5,eligible:true,paid:false,fee:100})',sandbox),/Mark as paid/);
+ payload={applications:[{id:5,program:'web',eligible:true,paid:false,fee:100}],submissions:[{id:1,user_id:1,name:'Sample',email:'student@example.test',program:'web',enrollment:5,task:0,status:'accepted',score:80,repo:'https://github.com/test/repo',description:'Done'}],paymentIssues:[{id:1,enrollment:5,name:'Sample',email:'student@example.test',program:'web',fee:100,comments:'<script>',status:'pending',created:'2026-12-06'}]};
+ assert.match(await vm.runInContext(`user={role:'admin'};tab='reviews';admin()`,sandbox),/Mark as paid/);
+ const payments=await vm.runInContext(`tab='payments';admin()`,sandbox);assert.match(payments,/Eligible students awaiting payment \(1\)/);assert.match(payments,/Mark as paid/); const issues=await vm.runInContext(`tab='payment-issues';admin()`,sandbox);assert.match(issues,/\/api\/admin\/payment-issue\/1\/screenshot/);assert.match(issues,/&lt;script&gt;/);assert.match(issues,/Mark as paid/);console.log('Payment-support UI checks passed');
+})().catch(e=>{console.error(e);process.exitCode=1});
+assert.doesNotMatch(source,/certificate fee|₹|Open YouPI checkout|fee\(config\.fee\)|fee\(e\.fee\)/i);

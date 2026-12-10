@@ -1,0 +1,11 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync(require('node:path').join(__dirname,'../public/app.js'),'utf8').replace(/\(async\(\)=>\{try\{const \[c,m\].*?\}\)\(\);/s,'');
+const sandbox={location:{pathname:'/skills',search:''},URLSearchParams,document:{addEventListener(){}}};vm.createContext(sandbox);vm.runInContext(source,sandbox);
+vm.runInContext(`config=normalizeConfig({programs:[{id:'web',title:'Web Development',skills:['HTML','CSS']}],skills:['HTML','CSS']});user=null;`,sandbox);
+sandbox.data={resources:{HTML:[{title:'Docs',url:'https://example.org/docs',type:'Documentation',embed:''},{title:'Video example',url:'https://www.youtube.com/watch?v=abcdefghijk',type:'YouTube',embed:'https://www.youtube-nocookie.com/embed/abcdefghijk'}],CSS:[{title:'CSS reference',url:'https://example.org/css',type:'Documentation',embed:'https://example.org/css'}]}};
+let render=()=>vm.runInContext('learningView(data,[])',sandbox);
+let html=render();assert.match(html,/iframe src="https:\/\/www.youtube-nocookie.com\/embed\/abcdefghijk"/);assert.match(html,/title="Video lesson: Video example"/);assert.match(html,/Open original resource/);assert.match(html,/aria-current="page"/);assert.match(html,/Sign in to track progress/);
+sandbox.location.search='?domain=web&skill=HTML&lesson=1';assert.doesNotMatch(render(),/<iframe /);assert.match(render(),/Read at the original provider/);
+sandbox.location.search='?domain=web&skill=CSS';assert.match(render(),/class="document-frame"/);assert.match(render(),/sandbox="allow-scripts allow-same-origin"/);
+vm.runInContext("user={name:'Learner'}",sandbox);assert.match(render(),/Mark skill complete/);
+console.log('Learning library rendering, iframe, fallback, navigation and progress controls passed');

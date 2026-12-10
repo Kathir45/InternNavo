@@ -1,0 +1,678 @@
+{
+  "domains": [
+    {
+      "id": "web",
+      "title": "Web Development",
+      "skills": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Git"
+      ]
+    },
+    {
+      "id": "python",
+      "title": "Python Programming",
+      "skills": [
+        "Python",
+        "Git",
+        "SQL"
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Data Science",
+      "skills": [
+        "Python",
+        "SQL",
+        "Pandas"
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "AI & Machine Learning",
+      "skills": [
+        "Python",
+        "Pandas",
+        "Machine Learning"
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java Programming",
+      "skills": [
+        "Java",
+        "Git",
+        "SQL"
+      ]
+    },
+    {
+      "id": "design",
+      "title": "UI/UX Design",
+      "skills": [
+        "UI/UX",
+        "Figma"
+      ]
+    },
+    {
+      "id": "frontend",
+      "title": "React & Frontend Development",
+      "skills": [
+        "JavaScript",
+        "React",
+        "TypeScript",
+        "CSS",
+        "Git"
+      ]
+    },
+    {
+      "id": "backend",
+      "title": "Backend & API Development",
+      "skills": [
+        "JavaScript",
+        "Node.js",
+        "Express",
+        "SQL",
+        "Git"
+      ]
+    },
+    {
+      "id": "android",
+      "title": "Android App Development",
+      "skills": [
+        "Kotlin",
+        "Android",
+        "Git"
+      ]
+    },
+    {
+      "id": "devops",
+      "title": "DevOps & Cloud Fundamentals",
+      "skills": [
+        "Linux",
+        "Docker",
+        "CI/CD",
+        "Git"
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Cybersecurity Fundamentals",
+      "skills": [
+        "Linux",
+        "Cybersecurity",
+        "Web Security",
+        "Git"
+      ]
+    },
+    {
+      "id": "analytics",
+      "title": "Data Analytics & Business Intelligence",
+      "skills": [
+        "SQL",
+        "Pandas",
+        "Data Visualization",
+        "Business Intelligence"
+      ]
+    },
+    {
+      "id": "testing",
+      "title": "Software Testing & QA",
+      "skills": [
+        "Software Testing",
+        "Python",
+        "Pytest",
+        "Playwright",
+        "Git"
+      ]
+    },
+    {
+      "id": "genai",
+      "title": "Generative AI & RAG",
+      "skills": [
+        "Python",
+        "Generative AI",
+        "RAG",
+        "Machine Learning"
+      ]
+    },
+    {
+      "id": "cpp",
+      "title": "C++ Programming",
+      "skills": [
+        "C++",
+        "Data Structures",
+        "Git"
+      ]
+    }
+  ],
+  "resources": {
+    "HTML": [
+      {
+        "title": "HTML fundamentals",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content",
+        "type": "Documentation"
+      },
+      {
+        "title": "Responsive web design",
+        "url": "https://www.freecodecamp.org/learn/2022/responsive-web-design/",
+        "type": "Course"
+      },
+      {
+        "title": "HTML beginner video search",
+        "url": "https://www.youtube.com/results?search_query=HTML+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "CSS": [
+      {
+        "title": "CSS fundamentals",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics",
+        "type": "Documentation"
+      },
+      {
+        "title": "Flexbox practice",
+        "url": "https://flexboxfroggy.com/",
+        "type": "Exercise"
+      },
+      {
+        "title": "CSS beginner video search",
+        "url": "https://www.youtube.com/results?search_query=CSS+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "JavaScript": [
+      {
+        "title": "JavaScript guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+        "type": "Documentation"
+      },
+      {
+        "title": "JavaScript algorithms",
+        "url": "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/",
+        "type": "Course"
+      },
+      {
+        "title": "JavaScript beginner video search",
+        "url": "https://www.youtube.com/results?search_query=JavaScript+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "Git": [
+      {
+        "title": "Git book",
+        "url": "https://git-scm.com/book/en/v2",
+        "type": "Documentation"
+      },
+      {
+        "title": "GitHub Skills",
+        "url": "https://skills.github.com/",
+        "type": "Course"
+      },
+      {
+        "title": "Git beginner video search",
+        "url": "https://www.youtube.com/results?search_query=Git+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "Python": [
+      {
+        "title": "Python tutorial",
+        "url": "https://docs.python.org/3/tutorial/",
+        "type": "Documentation"
+      },
+      {
+        "title": "Python exercises and examples",
+        "url": "https://docs.python.org/3/tutorial/introduction.html",
+        "type": "Documentation"
+      },
+      {
+        "title": "Python course search",
+        "url": "https://www.youtube.com/results?search_query=freecodecamp+python+beginner+course",
+        "type": "Video search"
+      }
+    ],
+    "SQL": [
+      {
+        "title": "SQL tutorial",
+        "url": "https://www.postgresql.org/docs/current/tutorial-sql.html",
+        "type": "Documentation"
+      },
+      {
+        "title": "SQL practice",
+        "url": "https://sqlbolt.com/",
+        "type": "Exercise"
+      },
+      {
+        "title": "SQL beginner video search",
+        "url": "https://www.youtube.com/results?search_query=SQL+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "Pandas": [
+      {
+        "title": "Pandas getting started",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html",
+        "type": "Documentation"
+      },
+      {
+        "title": "Pandas learning",
+        "url": "https://www.kaggle.com/learn/pandas",
+        "type": "Course"
+      },
+      {
+        "title": "Pandas beginner video search",
+        "url": "https://www.youtube.com/results?search_query=Pandas+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "Machine Learning": [
+      {
+        "title": "ML crash course",
+        "url": "https://developers.google.com/machine-learning/crash-course",
+        "type": "Course"
+      },
+      {
+        "title": "Scikit-learn user guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html",
+        "type": "Documentation"
+      },
+      {
+        "title": "Machine Learning beginner video search",
+        "url": "https://www.youtube.com/results?search_query=Machine+Learning+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "Java": [
+      {
+        "title": "Learn Java",
+        "url": "https://dev.java/learn/",
+        "type": "Documentation"
+      },
+      {
+        "title": "Java language basics",
+        "url": "https://dev.java/learn/language-basics/",
+        "type": "Documentation"
+      },
+      {
+        "title": "Java course search",
+        "url": "https://www.youtube.com/results?search_query=freecodecamp+java+course",
+        "type": "Video search"
+      }
+    ],
+    "UI/UX": [
+      {
+        "title": "Design principles",
+        "url": "https://www.nngroup.com/articles/",
+        "type": "Articles"
+      },
+      {
+        "title": "Material Design",
+        "url": "https://m3.material.io/",
+        "type": "Documentation"
+      },
+      {
+        "title": "UI/UX beginner video search",
+        "url": "https://www.youtube.com/results?search_query=UI%2FUX+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "Figma": [
+      {
+        "title": "Figma learning",
+        "url": "https://help.figma.com/hc/en-us/categories/360002042553-Figma-Design",
+        "type": "Documentation"
+      },
+      {
+        "title": "Figma resource library",
+        "url": "https://www.figma.com/resource-library/",
+        "type": "Articles"
+      },
+      {
+        "title": "Figma beginner video search",
+        "url": "https://www.youtube.com/results?search_query=Figma+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "React": [
+      {
+        "title": "React learn",
+        "url": "https://react.dev/learn",
+        "type": "Course"
+      },
+      {
+        "title": "MDN React tutorial",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Frameworks_libraries/React_getting_started",
+        "type": "Documentation"
+      },
+      {
+        "title": "React beginner video search",
+        "url": "https://www.youtube.com/results?search_query=React+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "TypeScript": [
+      {
+        "title": "TypeScript handbook",
+        "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+        "type": "Documentation"
+      },
+      {
+        "title": "TypeScript playground",
+        "url": "https://www.typescriptlang.org/play/",
+        "type": "Exercise"
+      },
+      {
+        "title": "TypeScript beginner video search",
+        "url": "https://www.youtube.com/results?search_query=TypeScript+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "Node.js": [
+      {
+        "title": "Node.js learn",
+        "url": "https://nodejs.org/en/learn",
+        "type": "Documentation"
+      },
+      {
+        "title": "Node.js API reference",
+        "url": "https://nodejs.org/docs/latest/api/",
+        "type": "Documentation"
+      },
+      {
+        "title": "Node.js beginner video search",
+        "url": "https://www.youtube.com/results?search_query=Node.js+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "Express": [
+      {
+        "title": "Express getting started",
+        "url": "https://expressjs.com/en/starter/installing.html",
+        "type": "Documentation"
+      },
+      {
+        "title": "Express routing",
+        "url": "https://expressjs.com/en/guide/routing.html",
+        "type": "Documentation"
+      },
+      {
+        "title": "Express beginner video search",
+        "url": "https://www.youtube.com/results?search_query=Express+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "Kotlin": [
+      {
+        "title": "Kotlin documentation",
+        "url": "https://kotlinlang.org/docs/home.html",
+        "type": "Documentation"
+      },
+      {
+        "title": "Kotlin tour",
+        "url": "https://kotlinlang.org/docs/kotlin-tour-welcome.html",
+        "type": "Course"
+      },
+      {
+        "title": "Kotlin beginner video search",
+        "url": "https://www.youtube.com/results?search_query=Kotlin+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "Android": [
+      {
+        "title": "Android training",
+        "url": "https://developer.android.com/courses",
+        "type": "Course"
+      },
+      {
+        "title": "Android app architecture",
+        "url": "https://developer.android.com/topic/architecture",
+        "type": "Documentation"
+      },
+      {
+        "title": "Android beginner video search",
+        "url": "https://www.youtube.com/results?search_query=Android+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "Linux": [
+      {
+        "title": "Ubuntu command line tutorial",
+        "url": "https://ubuntu.com/tutorials/command-line-for-beginners",
+        "type": "Course"
+      },
+      {
+        "title": "GNU Bash manual",
+        "url": "https://www.gnu.org/software/bash/manual/",
+        "type": "Documentation"
+      },
+      {
+        "title": "Linux beginner video search",
+        "url": "https://www.youtube.com/results?search_query=Linux+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "Docker": [
+      {
+        "title": "Docker get started",
+        "url": "https://docs.docker.com/get-started/",
+        "type": "Course"
+      },
+      {
+        "title": "Docker Compose",
+        "url": "https://docs.docker.com/compose/",
+        "type": "Documentation"
+      },
+      {
+        "title": "Docker beginner video search",
+        "url": "https://www.youtube.com/results?search_query=Docker+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "CI/CD": [
+      {
+        "title": "GitHub Actions documentation",
+        "url": "https://docs.github.com/en/actions",
+        "type": "Documentation"
+      },
+      {
+        "title": "GitHub Skills",
+        "url": "https://skills.github.com/",
+        "type": "Course"
+      },
+      {
+        "title": "CI/CD beginner video search",
+        "url": "https://www.youtube.com/results?search_query=CI%2FCD+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "Cybersecurity": [
+      {
+        "title": "OWASP developer guide",
+        "url": "https://devguide.owasp.org/",
+        "type": "Documentation"
+      },
+      {
+        "title": "CISA secure by design",
+        "url": "https://www.cisa.gov/securebydesign",
+        "type": "Articles"
+      },
+      {
+        "title": "Cybersecurity beginner video search",
+        "url": "https://www.youtube.com/results?search_query=Cybersecurity+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "Web Security": [
+      {
+        "title": "OWASP testing guide",
+        "url": "https://owasp.org/projects/web-security-testing-guide/",
+        "type": "Documentation"
+      },
+      {
+        "title": "OWASP cheat sheets",
+        "url": "https://cheatsheetseries.owasp.org/",
+        "type": "Documentation"
+      },
+      {
+        "title": "Web Security beginner video search",
+        "url": "https://www.youtube.com/results?search_query=Web+Security+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "Data Visualization": [
+      {
+        "title": "Matplotlib tutorials",
+        "url": "https://matplotlib.org/stable/tutorials/index.html",
+        "type": "Course"
+      },
+      {
+        "title": "Seaborn tutorial",
+        "url": "https://seaborn.pydata.org/tutorial.html",
+        "type": "Course"
+      },
+      {
+        "title": "Data Visualization beginner video search",
+        "url": "https://www.youtube.com/results?search_query=Data+Visualization+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "Business Intelligence": [
+      {
+        "title": "Microsoft Learn Power BI",
+        "url": "https://learn.microsoft.com/en-us/training/powerplatform/power-bi",
+        "type": "Course"
+      },
+      {
+        "title": "Power BI data preparation",
+        "url": "https://learn.microsoft.com/en-us/training/paths/prepare-data-power-bi",
+        "type": "Course"
+      },
+      {
+        "title": "Business Intelligence beginner video search",
+        "url": "https://www.youtube.com/results?search_query=Business+Intelligence+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "Software Testing": [
+      {
+        "title": "Software testing overview",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Testing",
+        "type": "Documentation"
+      },
+      {
+        "title": "Google testing blog",
+        "url": "https://testing.googleblog.com/",
+        "type": "Articles"
+      },
+      {
+        "title": "Software Testing beginner video search",
+        "url": "https://www.youtube.com/results?search_query=Software+Testing+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "Pytest": [
+      {
+        "title": "Pytest getting started",
+        "url": "https://docs.pytest.org/en/stable/getting-started.html",
+        "type": "Documentation"
+      },
+      {
+        "title": "Pytest examples",
+        "url": "https://docs.pytest.org/en/stable/example/index.html",
+        "type": "Exercise"
+      },
+      {
+        "title": "Pytest beginner video search",
+        "url": "https://www.youtube.com/results?search_query=Pytest+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "Playwright": [
+      {
+        "title": "Playwright intro",
+        "url": "https://playwright.dev/docs/intro",
+        "type": "Documentation"
+      },
+      {
+        "title": "Playwright best practices",
+        "url": "https://playwright.dev/docs/best-practices",
+        "type": "Documentation"
+      },
+      {
+        "title": "Playwright beginner video search",
+        "url": "https://www.youtube.com/results?search_query=Playwright+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "Generative AI": [
+      {
+        "title": "Gemini API docs",
+        "url": "https://ai.google.dev/gemini-api/docs",
+        "type": "Documentation"
+      },
+      {
+        "title": "Hugging Face LLM course",
+        "url": "https://huggingface.co/learn/llm-course",
+        "type": "Course"
+      },
+      {
+        "title": "Generative AI beginner video search",
+        "url": "https://www.youtube.com/results?search_query=Generative+AI+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "RAG": [
+      {
+        "title": "Hugging Face RAG documentation",
+        "url": "https://huggingface.co/docs/transformers/model_doc/rag",
+        "type": "Documentation"
+      },
+      {
+        "title": "Sentence Transformers retrieval",
+        "url": "https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html",
+        "type": "Documentation"
+      },
+      {
+        "title": "RAG beginner video search",
+        "url": "https://www.youtube.com/results?search_query=RAG+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "C++": [
+      {
+        "title": "Learn C++",
+        "url": "https://www.learncpp.com/",
+        "type": "Course"
+      },
+      {
+        "title": "C++ reference",
+        "url": "https://en.cppreference.com/w/",
+        "type": "Documentation"
+      },
+      {
+        "title": "C++ beginner video search",
+        "url": "https://www.youtube.com/results?search_query=C%2B%2B+beginner+tutorial",
+        "type": "Video search"
+      }
+    ],
+    "Data Structures": [
+      {
+        "title": "OpenDSA",
+        "url": "https://opendsa-server.cs.vt.edu/",
+        "type": "Course"
+      },
+      {
+        "title": "VisuAlgo",
+        "url": "https://visualgo.net/en",
+        "type": "Exercise"
+      },
+      {
+        "title": "Data Structures beginner video search",
+        "url": "https://www.youtube.com/results?search_query=Data+Structures+beginner+tutorial",
+        "type": "Video search"
+      }
+    ]
+  }
+}
