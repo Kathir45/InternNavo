@@ -21,12 +21,12 @@ class Routes(unittest.TestCase):
        self.assertEqual(response.headers['X-Internforu-Instance'],s.INSTANCE)
        self.assertTrue(response.read().startswith(b'%PDF'))
     with opener.open(base+'/skills') as response:
-     self.assertIn('frame-src https://www.youtube-nocookie.com',response.headers['Content-Security-Policy']);self.assertIn(b'v=080',response.read())
+     self.assertIn('frame-src https://www.youtube-nocookie.com',response.headers['Content-Security-Policy']);self.assertIn(b'v=081',response.read())
     with opener.open(base+'/api/learning') as response: self.assertEqual(set(json.load(response)['resources']),set(s.RESOURCES))
     with opener.open(base+'/logo.png') as response: self.assertTrue(response.read().startswith(b'\x89PNG'))
     with opener.open(base+'/brand-logo.png') as response: self.assertEqual(response.headers['Content-Type'],'image/png');self.assertTrue(response.read().startswith(b'\x89PNG'))
     for tab in ('emails','settings'):
-     with opener.open(base+'/admin?tab='+tab) as response: self.assertIn(b'v=080',response.read())
+     with opener.open(base+'/admin?tab='+tab) as response: self.assertIn(b'v=081',response.read())
     for path in ('/api/admin/settings','/api/admin/emails'):
      with self.assertRaises(urllib.error.HTTPError) as e: opener.open(base+path+'?test=1')
      self.assertEqual(e.exception.code,401);e.exception.close()

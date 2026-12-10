@@ -18,7 +18,7 @@ class CloudTests(unittest.TestCase):
   with tempfile.TemporaryDirectory() as tmp,patch.object(s,'DB',Path(tmp)/'test.sqlite'),patch.object(s,'URL','https://internnova-three.vercel.app'),patch.object(s,'FEE',100),patch.dict(os.environ,{'AUTH_PROVIDER':'local','VERCEL':'0','DATABASE_URL':'','ADMIN_EMAIL':'admin@example.test','ADMIN_PASSWORD':'test-admin-password-long','AUTO_APPROVE_APPLICATIONS':'true','AUTO_APPROVE_TASKS':'true','CRON_SECRET':'a'*40}),patch.object(s.notifications,'enabled',return_value=True),patch.object(s.notifications,'send',return_value='test-brevo-message') as send:
    s.init()
    student=TestClient(app,base_url=s.URL); admin=TestClient(app,base_url=s.URL)
-   self.assertEqual(student.get('/').status_code,200);self.assertIn('080-navo',student.get('/').text)
+   self.assertEqual(student.get('/').status_code,200);self.assertIn('081-navo',student.get('/').text)
    self.assertEqual(student.get('/api/health').json()['backend'],'fastapi')
    self.assertEqual(student.get('/api/ready').json()['database'],'sqlite')
    self.assertEqual(student.get('/api/config').json()['paymentFormUrl'],s.PAYMENT_FORM_URL)

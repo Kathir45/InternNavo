@@ -1,21 +1,36 @@
 """Vercel FastAPI entry point. Reuses the same authenticated application routes."""
-import os, hmac, json, sqlite3, logging, time, urllib.parse
+import os, hmac, json, sqlite3, logging, time, urllib.parse, traceback
 from contextlib import closing
 from fastapi import FastAPI, Request
 from fastapi.responses import Response, JSONResponse
 from starlette.concurrency import run_in_threadpool
-import server as core
-import cloud_jobs
-
 app = FastAPI(title='InternNavo', docs_url=None, redoc_url=None, openapi_url=None)
 log = logging.getLogger('internnavo')
+BUILD = '0.8.1'
+STARTUP_ERROR = None
+core = None
+try:
+    import server as core
+    import cloud_jobs
+except Exception as exc:
+    # Do not expose arbitrary exception messages: they may include credentials.
+    if isinstance(exc, ValueError) and str(exc) == 'CERTIFICATE_FEE_PAISE must be a nonnegative integer in paise.':
+        STARTUP_ERROR = 'CERTIFICATE_FEE_PAISE must contain an integer in paise (no currency symbol or decimal).'
+    elif isinstance(exc, ImportError):
+        STARTUP_ERROR = 'Python dependency or application module could not be imported. Check requirements.txt and build logs.'
+    else:
+        STARTUP_ERROR = 'Application startup failed. Check Vercel runtime logs.'
+    frames = ' > '.join(os.path.basename(f.filename)+':'+str(f.lineno) for f in traceback.extract_tb(exc.__traceback__))
+    log.error('InternNavo startup failed: %s; %s; %s', type(exc).__name__, STARTUP_ERROR, frames)
+
 
 class RouteContext:
     def __init__(self,headers): self.headers=headers; self.route_name='core'
-    user=core.Handler.user
-    session=core.Handler.session
-    route=core.Handler.route
-    core_route=core.Handler.core_route
+    if STARTUP_ERROR is None:
+        user=core.Handler.user
+        session=core.Handler.session
+        route=core.Handler.route
+        core_route=core.Handler.core_route
 
 
 def configured():
@@ -40,10 +55,13 @@ def error(status,msg):return reply((status,{'error':msg},'application/json',{}))
 
 
 def dispatch(method,path,headers,raw):
+    if STARTUP_ERROR is not None:
+        return JSONResponse({'ok':False,'version':BUILD,'error':STARTUP_ERROR,'stage':'startup'},status_code=503,headers={'Cache-Control':'no-store'})
     ctx=RouteContext(headers)
+    stage='configuration'
     try:
         if path=='/api/health' and method=='GET':
-            return reply({'version':core.VERSION,'routeBuild':core.ROUTE_BUILD,'backend':'fastapi','databaseConfigured':bool(os.getenv('DATABASE_URL')),'instance':core.INSTANCE},'health')
+            return reply({'version':core.VERSION,'routeBuild':core.ROUTE_BUILD,'backend':'fastapi','databaseConfigured':bool(os.getenv('DATABASE_URL')),'feeConfigured':bool(os.getenv('CERTIFICATE_FEE_PAISE')) and core.FEE>0,'instance':core.INSTANCE},'health')
         if path in ('/api/payment','/api/youpi-webhook','/api/payment-issue','/api/admin/reconcile'):
             raise core.APIError(410,'Online checkout has been retired. Use the Google Form and administrator verification.')
         if path=='/api/cron/maintenance':
@@ -54,13 +72,17 @@ def dispatch(method,path,headers,raw):
             return reply(cloud_jobs.maintenance(),'maintenance')
         if path=='/api/ready' and method=='GET':
             configured()
+            stage='database_connect'
             with closing(core.db()) as c,c:
+                stage='database_query'
                 c.execute('SELECT 1 FROM settings LIMIT 1').fetchone()
             return reply({'ok':True,'version':core.VERSION,'database':'postgresql' if os.getenv('DATABASE_URL') else 'sqlite'},'ready')
         if path.startswith('/api/') or path.startswith('/downloads/task-guide/'):
             configured()
             if method=='POST':core.require(core.origin_allowed(headers.get('Origin')),'Invalid origin')
+            stage='database_connect'
             with closing(core.db()) as c,c:
+                stage='database_query'
                 if os.getenv('DATABASE_URL') and (method=='POST' or path=='/api/roadmap'):c.execute('BEGIN IMMEDIATE')
                 result=ctx.route(c,method,path,raw)
             # Send after commit, and only on actions that can create or retry emails.
@@ -86,8 +108,17 @@ def dispatch(method,path,headers,raw):
     except (ValueError,KeyError,TypeError,sqlite3.IntegrityError):return error(400,'Invalid or duplicate request.')
     except Exception as exc:
         # Do not print DSNs, auth tokens or student data in cloud logs.
-        log.error('Request failed (%s) at %s',type(exc).__name__,ctx.route_name)
-        return error(503 if isinstance(exc,sqlite3.OperationalError) else 500,'Database temporarily unavailable or not initialized. Check deployment configuration.' if isinstance(exc,sqlite3.OperationalError) else 'Unexpected server error.')
+        cause=exc.__cause__ or exc
+        sqlstate=getattr(cause,'sqlstate',None)
+        # Only expose standardized SQLSTATE codes, never driver error text.
+        code=sqlstate if isinstance(sqlstate,str) and len(sqlstate)==5 and sqlstate.isascii() and sqlstate.isalnum() else None
+        frames=' > '.join(os.path.basename(f.filename)+':'+str(f.lineno) for f in traceback.extract_tb(exc.__traceback__))
+        log.error('Request failed (%s/%s) at %s; stage=%s; SQLSTATE=%s; %s',type(exc).__name__,type(cause).__name__,ctx.route_name,stage,code or '-',frames)
+        isdb=isinstance(exc,sqlite3.OperationalError)
+        message='Database connection failed. Check DATABASE_URL and Supabase project status.' if isdb and stage=='database_connect' else ('Database query failed. Check that migration committed to the same Supabase project.' if isdb else 'Unexpected server error. Check runtime logs.')
+        data={'error':message,'stage':stage,'version':BUILD}
+        if code:data['sqlstate']=code
+        return reply((503 if isdb else 500,data,'application/json',{}))
 
 @app.api_route('/',methods=['GET','POST'])
 @app.api_route('/{path:path}',methods=['GET','POST'])
@@ -96,5 +127,5 @@ async def gateway(request:Request,path:str=''):
     if request.method=='POST':
         async for chunk in request.stream():
             raw+=chunk
-            if len(raw)>100000:return error(413,'Request too large')
+            if len(raw)>100000:return JSONResponse({'error':'Request too large'},status_code=413)
     return await run_in_threadpool(dispatch,request.method,request.url.path.rstrip('/') or '/',request.headers,raw)

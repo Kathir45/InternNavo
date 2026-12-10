@@ -15,12 +15,16 @@ BASE=Path(__file__).resolve().parent
 ENV_LOADED=load_env(BASE/'.env')
 DB=Path(os.getenv('DATABASE_PATH', str(BASE/'platform.sqlite')))
 BRAND='InternNavo'; URL=os.getenv('APP_BASE_URL','http://localhost:8000').rstrip('/')
-FEE=max(0,int(os.getenv('CERTIFICATE_FEE_PAISE','0')))
+try:
+ FEE=int(os.getenv('CERTIFICATE_FEE_PAISE','0').strip())
+ if FEE<0:raise ValueError()
+except ValueError:
+ raise ValueError('CERTIFICATE_FEE_PAISE must be a nonnegative integer in paise.') from None
 PAYMENT_FORM_URL='https://forms.gle/K12Wf3hYTzntfNvYA'
 P={p['id']:p for p in PROGRAMS}
-VERSION='0.8.0'
+VERSION='0.8.1'
 INSTANCE=secrets.token_hex(8)
-ROUTE_BUILD='vercel-postgres-080'
+ROUTE_BUILD='vercel-postgres-081'
 REVIEW_SECONDS=72*3600
 RECHECK_SECONDS=3600
 AUTOMATION_KEYS=('AUTO_APPROVE_APPLICATIONS','AUTO_APPROVE_TASKS')
@@ -495,8 +499,8 @@ if __name__=='__main__':
  parser=argparse.ArgumentParser(description='InternNavo local server')
  parser.add_argument('--port',type=int,help='Override PORT from .env for this run')
  args=parser.parse_args()
- if 'v=080-navo' not in (BASE/'public/index.html').read_text(encoding='utf-8') or "Expected InternNavo 0.8.0" not in (BASE/'public/app.js').read_text(encoding='utf-8'):
-  raise SystemExit('Frontend/server version mismatch: install the full InternNavo 0.8.0 upgrade in this project folder.')
+ if 'v=081-navo' not in (BASE/'public/index.html').read_text(encoding='utf-8') or "Expected InternNavo 0.8.1" not in (BASE/'public/app.js').read_text(encoding='utf-8'):
+  raise SystemExit('Frontend/server version mismatch: install the full InternNavo 0.8.1 upgrade in this project folder.')
  host=os.getenv('HOST','127.0.0.1'); port=args.port if args.port is not None else int(os.getenv('PORT','8000'))
  if not 1<=port<=65535: parser.error('port must be between 1 and 65535')
  # Keep local verification links and POST origin validation on the actual listener.
